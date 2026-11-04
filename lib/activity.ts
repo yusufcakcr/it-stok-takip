@@ -10,7 +10,7 @@ export function displayName(user: Pick<SessionUser, 'name' | 'username'>): strin
 }
 
 /**
- * İşlem günlüğüne kayıt düşer. Şirket kuralı: yönetici işlemleri günlüğe yazılmaz.
+ * İşlem günlüğüne kayıt düşer. Yönetici (ADMIN) işlemleri günlüğe yazılmaz.
  * Transaction içinde çağrılırken `client` olarak `tx` verilir.
  */
 export async function logActivity(

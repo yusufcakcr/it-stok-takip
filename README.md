@@ -40,7 +40,7 @@ Bu sistem, şirket içi IT operasyonlarında karşılaşılan envanter karmaşas
 - İşlem açıklaması, miktar, kullanıcı ve zaman damgalı hareket geçmişi.
 
 ### 5. 🛡️ Rol Bazlı Yetkilendirme ve Güvenlik (RBAC & Audit Trail)
-- **Yönetici (ADMIN)**: Tam envanter yönetimi, kullanıcı ekleme/silme, şifre sıfırlama (Şirket kuralı gereği Admin işlemleri loglanmaz).
+- **Yönetici (ADMIN)**: Tam envanter yönetimi, kullanıcı ekleme/silme, şifre sıfırlama. Admin işlemleri işlem günlüğüne yazılmaz.
 - **Kullanıcı (USER)**: Günlük operasyonel envanter ve stok işlemleri (Tüm hareketleri işlem günlüğüne yazılır; günlüğü yalnızca yönetici görüntüleyebilir).
 - **Kapalı Kayıt**: `/signup` yalnızca sistemde hiç kullanıcı yokken açıktır; ilk hesap ADMIN olur, sonrasında kullanıcıyı yalnızca yönetici ekler.
 - **Maksimum Kullanıcı Koruması**: Varsayılan 5 kullanıcı sınırı (`MAX_USERS` ile değiştirilebilir).
