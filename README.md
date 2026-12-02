@@ -1,171 +1,177 @@
-# 🖥️ IT Stok Takip ve Envanter Yönetim Sistemi
+<div align="center">
 
-![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?style=flat-square&logo=typescript)
-![Prisma](https://img.shields.io/badge/Prisma-6.7-2D3748?style=flat-square&logo=prisma)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38B2AC?style=flat-square&logo=tailwind-css)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat-square&logo=postgresql)
-![Auth.js](https://img.shields.io/badge/Auth.js-v5-purple?style=flat-square)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img alt="IT Stok Takip: donanım, lisans ve sarf malzemesi tek panelde" src=".github/assets/banner-light.svg" width="100%">
+</picture>
 
-Kurumsal iş yerleri ve IT departmanları için özel olarak geliştirilmiş; **donanım**, **yazılım lisansları**, **sarf malzemeleri** ve **stok giriş/çıkış hareketlerini** tek bir güvenli panelden yönetmeyi sağlayan modern, Türkçe arayüzlü ve tam responsive envanter takip web uygulaması.
+<p>IT ekipleri için Türkçe arayüzlü envanter paneli: donanımı, yazılım lisanslarını, sarf malzemesini ve her stok giriş çıkışını tek yerden izleyin.</p>
 
----
+[![CI durumu][ci-badge]][ci-workflow]
+![Next.js 16.3](https://img.shields.io/badge/Next.js-16.3-000000?style=flat-square&logo=next.js&logoColor=white)
+![Prisma 6.7](https://img.shields.io/badge/Prisma-6.7-2D3748?style=flat-square&logo=prisma&logoColor=white)
+![Auth.js v5](https://img.shields.io/badge/Auth.js-v5-2563EB?style=flat-square)
+[![MIT lisansı](https://img.shields.io/badge/lisans-MIT-0891B2?style=flat-square)](LICENSE)
+[![Canlı sürüm](https://img.shields.io/badge/canl%C4%B1-vercel-0EA5E9?style=flat-square&logo=vercel&logoColor=white)][live]
 
-## 🎯 Projenin Amacı ve Kullanım Alanı
+<a href="#ekranlar"><b>Ekranlar</b></a> ·
+<a href="#özellikler"><b>Özellikler</b></a> ·
+<a href="#mimari"><b>Mimari</b></a> ·
+<a href="#hızlı-başlangıç"><b>Hızlı başlangıç</b></a> ·
+<a href="#güvenlik"><b>Güvenlik</b></a> ·
+<a href="#lisans"><b>Lisans</b></a>
 
-Bu sistem, şirket içi IT operasyonlarında karşılaşılan envanter karmaşasını önlemek, şirket demirbaşlarını ve sarf malzemelerini anlık takip etmek, süresi dolan yazılım lisanslarını önceden tespit etmek ve tüm stok hareketlerini denetlenebilir bir kayıt altında tutmak amacıyla tasarlanmıştır.
+</div>
 
----
+[ci-badge]: https://img.shields.io/github/actions/workflow/status/yusufcakcr/it-stok-takip/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white
+[ci-workflow]: https://github.com/yusufcakcr/it-stok-takip/actions/workflows/ci.yml
+[live]: https://it-stok-takip-eta.vercel.app
 
-## ✨ Temel Özellikler
+## Ekranlar
 
-### 1. 🖥️ Donanım Yönetimi (Hardware Management)
-- Laptop, masaüstü, monitör, sunucu, IP telefon ve dock istasyonları kaydı.
-- Marka, model, seri numarası, şirket içi konum (Örn: Sunucu Odası, IT Deposu) takibi.
-- Her ürün için bağımsız belirlenebilen **düşük stok eşiği** ve kritik seviye uyarıları.
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshot-login.png" alt="Giriş ekranı: kullanıcı adı veya e-posta ve şifre alanları"></td>
+    <td width="50%"><img src=".github/assets/screenshot-signup.png" alt="İlk kurulum ekranı: kullanıcı adı, e-posta, ad soyad ve şifre alanları"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Giriş</b> <code>/login</code></td>
+    <td align="center"><b>İlk kurulum</b> <code>/signup</code></td>
+  </tr>
+</table>
 
-### 2. 🔑 Lisans Yönetimi (License & Software Management)
-- Microsoft 365, Adobe CC, antivirüs, işletim sistemi ve CAD lisansları takibi.
-- Güvenlik amaçlı **maskelenmiş lisans anahtarı** görünümü (`****CRET`).
-- Bitiş tarihi yaklaşan (30 gün) ve **süresi dolmuş lisanslar** için otomatik renk kodlu alarm sistemi.
+> [!NOTE]
+> Görüntüler [canlı sürümden][live] alındı. Panelin geri kalanı oturum istiyor ve canlı sürümde hesabı yalnız yönetici açıyor, bu yüzden burada yalnız giriş gerektirmeyen iki sayfa var.
 
-### 3. 📦 Sarf Malzemesi Yönetimi (Consumables Management)
-- Patch kablolar, adaptörler, piller, termal macunlar ve USB bellekler.
-- Esnek birim desteği (*Adet, Kutu, Paket, Metre*).
-- Otomatik minimum stok seviyesi alarmları.
+Uygulama şirket içi IT envanterindeki dağınıklığı toplamak için yazıldı. Demirbaşlar ve sarf malzemeleri anlık görünür, süresi yaklaşan lisanslar önceden fark edilir, her stok hareketi kimin ne zaman yaptığıyla birlikte kayda geçer.
 
-### 4. 🔄 Stok Giriş & Çıkış Hareketleri (Stock Movements)
-- Tek tıkla ürün bazlı hızlı stok girişi veya stok çıkışı.
-- **Atomik Veri Bütünlüğü**: Eşzamanlı işlemlerde ve yetersiz stok durumunda eksi stoğa düşmeyi engelleyen transaction yapısı.
-- İşlem açıklaması, miktar, kullanıcı ve zaman damgalı hareket geçmişi.
+## Özellikler
 
-### 5. 🛡️ Rol Bazlı Yetkilendirme ve Güvenlik (RBAC & Audit Trail)
-- **Yönetici (ADMIN)**: Tam envanter yönetimi, kullanıcı ekleme/silme, şifre sıfırlama. Admin işlemleri işlem günlüğüne yazılmaz.
-- **Kullanıcı (USER)**: Günlük operasyonel envanter ve stok işlemleri (Tüm hareketleri işlem günlüğüne yazılır; günlüğü yalnızca yönetici görüntüleyebilir).
-- **Kapalı Kayıt**: `/signup` yalnızca sistemde hiç kullanıcı yokken açıktır; ilk hesap ADMIN olur, sonrasında kullanıcıyı yalnızca yönetici ekler.
-- **Maksimum Kullanıcı Koruması**: Varsayılan 5 kullanıcı sınırı (`MAX_USERS` ile değiştirilebilir).
-- **Yönetici Kendi Hesabını ve Son Yöneticiyi Silme Koruması**.
-
-### 6. 📊 Gösterge Paneli (Dashboard)
-- Toplam kategori bazlı ürün ve adet sayaçları.
-- Düşük stoklu kritik ürünler uyarı paneli.
-- Süresi dolan/yaklaşan lisanslar alarm listesi.
-- Son 10 stok hareketi canlı akış tablosu.
-
-### 7. 📈 Raporlama ve Excel / CSV Dışa Aktarma
-- **Genel Stok Raporu**, **Stok Hareketleri Raporu** ve **Düşük Stok Raporu**.
-- Excel ile tam uyumlu **Türkçe Karakter Destekli (UTF-8 BOM)** dinamik `.csv` indirme.
-- Yazıcı dostu yazdırma görünümü (`no-print` optimizasyonu).
-
-### 8. 📱 Kullanıcı Dostu ve Mobil Uyumlu (UI/UX)
-- Kurumsal IT temalı modern Dark Mode (Koyu lacivert ve mavi vurgular).
-- Mobil cihazlar ve tabletler için optimize edilmiş hamburger menü ve çekmece düzeni.
-- Türkçe hata ve toast bildirimleri (`sonner`).
-- Kurumsal temalı özel 404 Sayfası.
-
----
-
-## 🛠️ Teknoloji Mimarisi
-
-| Katman | Teknoloji / Kütüphane |
+| Alan | Neler var |
 |---|---|
-| **Frontend Framework** | Next.js 16 (App Router + Turbopack) |
-| **Programlama Dili** | TypeScript |
-| **Stil & Tema** | Tailwind CSS, Lucide React Icons |
-| **Veritabanı ORM** | Prisma ORM 6.7 |
-| **Veritabanı** | PostgreSQL (Neon Cloud / Yerel) |
-| **Kimlik Doğrulama** | Auth.js v5 (NextAuth.js Beta) + BcryptJS |
-| **Yetkilendirme** | Rota bazlı `proxy.ts` katmanı + rota içi `requireUser()` kontrolü |
-| **Doğrulama** | Zod (API istek gövdeleri, `lib/validation.ts`) |
-| **Test / CI** | Vitest + GitHub Actions (tip denetimi, lint, test) |
+| 🖥️ **Donanım** | Marka, model, seri numarası ve konum (ör. Sunucu Odası, IT Deposu) kaydı. Her ürüne ayrı düşük stok eşiği. |
+| **Lisanslar** | Yazılım adı, adet ve bitiş tarihi. Lisans anahtarı listede maskeli görünür (`****` ve son 4 karakter). 30 gün içinde dolan veya süresi geçmiş lisanslar panoda uyarı olarak çıkar. |
+| **Sarf malzemesi** | Kablo, adaptör, pil gibi kalemler; serbest birim alanı (Adet, Kutu, Paket, Metre). Eşik altına inen kalem düşük stok sayılır. |
+| **Stok hareketleri** | Ürün bazında tek tıkla giriş veya çıkış. Miktar, açıklama, kullanıcı ve zaman damgası tutulur; eksi stoğa düşmek mümkün değildir. |
+| **Gösterge paneli** | Kategori bazlı ürün ve adet sayaçları, düşük stok listesi, dolmak üzere olan lisanslar ve son 10 stok hareketi. |
+| **Raporlar** | Genel stok durumu, tarih aralıklı stok hareketleri ve düşük stok raporu. Excel'de Türkçe karakterler bozulmasın diye UTF-8 BOM'lu `.csv` indirme ve yazdırma görünümü. |
+| **Roller ve günlük** | `ADMIN` envanteri ve kullanıcıları yönetir. `USER` günlük stok işlerini yapar; bu işlemler işlem günlüğüne yazılır ve günlüğü yalnız yönetici görür. Yönetici işlemleri günlüğe yazılmaz. |
+| **Arayüz** | Koyu lacivert kurumsal tema, mobilde çekmece menü, Türkçe hata ve bildirim mesajları (`sonner`), özel 404 sayfası. |
 
----
+<details>
+<summary><b>Kullanıcı yönetimi kuralları</b></summary>
 
-## 🚀 Hızlı Başlangıç ve Kurulum
+- `/signup` yalnız sistemde hiç kullanıcı yokken açıktır ve orada açılan ilk hesap `ADMIN` olur. Sonrasında yeni kullanıcıyı yalnız yönetici ekler.
+- Sistem en fazla 5 kullanıcıya izin verir; sınırı `MAX_USERS` ile değiştirebilirsiniz.
+- Yönetici kendi hesabını silemez. Son yönetici silinemez, rolü de düşürülemez.
 
-### 1. Depoyu Klonlayın
+</details>
+
+## Mimari
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <img alt="İstek akışı: tarayıcı, proxy.ts, API rotaları, Prisma ve PostgreSQL; altında Auth.js oturumu ve tek transaction içindeki stok hareketi adımları" src=".github/assets/architecture-light.svg" width="100%">
+</picture>
+
+| Katman | Kullanılan |
+|---|---|
+| Uygulama | Next.js 16.3 (App Router), React 19.2, TypeScript 5.6 |
+| Arayüz | Tailwind CSS 3.4, Radix UI tabanlı shadcn/ui bileşenleri, Lucide ikonları |
+| Veri | Prisma 6.7, PostgreSQL (Neon, Supabase, Docker ya da yerel kurulum) |
+| Kimlik | Auth.js v5 (next-auth 5.0.0-beta.32), kimlik bilgisiyle giriş, bcryptjs |
+| Yetki | `proxy.ts` rota katmanı ve her rotada `requireUser()` kontrolü |
+| Doğrulama | Zod şemaları (`lib/validation.ts`) |
+| Test ve CI | Vitest, GitHub Actions (tip denetimi, lint, test) |
+
+<details>
+<summary><b>Proje yapısı</b></summary>
+
+```text
+app/
+├── (authenticated)/   dashboard, hardware, licenses, consumables, reports, logs, admin/users
+├── api/               hardware, licenses, consumables, stock-movement, dashboard, reports, logs, users, signup, auth
+├── login/  signup/    giriş gerektirmeyen sayfalar
+└── not-found.tsx      özel 404
+components/            uygulama bileşenleri, layouts/, ui/ (shadcn/ui)
+hooks/                 use-item-crud, use-pagination, use-toast
+lib/                   item-routes (ortak CRUD), stock, validation, session-token, activity, api-auth
+prisma/schema.prisma   User, Hardware, License, Consumable, StockMovement, ActivityLog ve Auth.js tabloları
+scripts/               seed.ts, safe-seed.ts, reset-admin.ts
+tests/                 validation, item-routes, session-token, stock
+auth.ts  proxy.ts      Auth.js yapılandırması ve rota koruması
+```
+
+</details>
+
+## Hızlı başlangıç
+
+Node.js 20.9 veya üstü ve bir PostgreSQL veritabanı gerekir.
+
+**1. Depoyu klonlayın ve bağımlılıkları kurun**
+
 ```bash
 git clone https://github.com/yusufcakcr/it-stok-takip.git
 cd it-stok-takip
-```
-
-### 2. Bağımlılıkları Yükleyin
-```bash
 npm install
 ```
 
-### 3. Çevre Değişkenlerini (.env) Ayarlayın
+`npm install` sonunda `prisma generate` kendiliğinden çalışır.
+
+**2. Ortam değişkenlerini ayarlayın**
+
 ```bash
 cp .env.example .env
 ```
 
-Zorunlu alanlar:
+| Değişken | Zorunlu | Açıklama |
+|---|---|---|
+| `DATABASE_URL` | Evet | PostgreSQL bağlantı adresi |
+| `AUTH_SECRET` | Evet | Oturum imzalama anahtarı. `openssl rand -base64 32` ile üretebilirsiniz. |
+| `NEXTAUTH_URL` | Canlıda | Uygulamanın adresi |
+| `MAX_USERS` | Hayır | Azami kullanıcı sayısı, varsayılan 5 |
+| `SEED_ADMIN_EMAIL`<br>`SEED_ADMIN_PASSWORD` | Hayır | Seed ile ilk yöneticiyi oluşturmak için. `SEED_ADMIN_USERNAME` ve `SEED_ADMIN_NAME` de verilebilir. |
 
-| Değişken | Açıklama |
-|---|---|
-| `DATABASE_URL` | PostgreSQL bağlantı adresi |
-| `AUTH_SECRET` | Oturum imzalama anahtarı — `openssl rand -base64 32` ile üretin |
+> [!IMPORTANT]
+> `.env` dosyası `.gitignore` kapsamındadır, commit etmeyin.
 
-> `.env` dosyası `.gitignore` kapsamındadır ve asla commit edilmemelidir.
+**3. Veritabanını hazırlayın**
 
-### 4. Veritabanını Senkronize Edin ve Örnek Verileri Yükleyin
 ```bash
 npx prisma db push
 npm run seed
 ```
 
-Seed betiği kaynak kodda şifre taşımaz. İlk yöneticiyi seed ile oluşturmak isterseniz `.env`
-içine `SEED_ADMIN_EMAIL` ve `SEED_ADMIN_PASSWORD` (en az 8 karakter) ekleyin; eklemezseniz
-yönetici oluşturulmaz.
+Seed örnek envanter kayıtlarını ekler ve kaynak kodda şifre taşımaz. İlk yöneticiyi seed ile oluşturmak isterseniz `.env` içine `SEED_ADMIN_EMAIL` ve en az 8 karakterlik `SEED_ADMIN_PASSWORD` ekleyin. Eklemezseniz yönetici oluşturulmaz; ilk hesabı `/signup` ekranından açarsınız.
 
-### 5. Uygulamayı Başlatın
+**4. Çalıştırın**
+
 ```bash
-# Geliştirme Modu
-npm run dev
-
-# veya Production Modu
-npm run build
-npm run start
+npm run dev                    # geliştirme
+npm run build && npm run start # production
 ```
-Tarayıcınızda `http://localhost:3000` adresine gidin.
 
----
+Tarayıcıda `http://localhost:3000` adresini açın. VPS, Docker veya Vercel üzerine kurulum adımları [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) dosyasında.
 
-## 🔐 İlk Yönetici Hesabı
+## Güvenlik
 
-Sistemde **varsayılan şifre yoktur.** Veritabanında hiç kullanıcı yokken `/signup` ekranı açıktır ve
-orada oluşturulan **ilk hesap otomatik olarak ADMIN** olur. İlk kullanıcı oluştuktan sonra kayıt
-ekranı kapanır; yeni kullanıcıları yalnızca bir yönetici **Kullanıcı Yönetimi** sayfasından ekleyebilir.
-
-Alternatif olarak `.env` içindeki `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` değişkenleriyle
-`npm run seed` çalıştırarak yönetici oluşturabilirsiniz.
-
-### Güvenlik notları
+- Uygulamada varsayılan şifre yok. İlk hesap `/signup` ekranından ya da seed değişkenleriyle oluşur.
 - Parolalar bcrypt (cost 12) ile saklanır, asgari uzunluk 8 karakterdir.
-- `/admin/*`, `/logs` ve `/api/users`, `/api/logs` uçları yalnızca ADMIN rolüne açıktır; kontrol hem
-  `proxy.ts` katmanında hem de rotanın kendi içinde (`requireUser`) yapılır.
-- Stok giriş/çıkışı atomik `increment` / koşullu `decrement` ile yazılır; eşzamanlı işlemlerde
-  kayıp güncelleme (lost update) ve eksi stok oluşmaz.
+- `/admin/*`, `/logs`, `/api/users` ve `/api/logs` yalnız `ADMIN` rolüne açıktır. Kontrol hem `proxy.ts` katmanında hem de rotanın içinde (`requireUser`) yapılır.
+- Oturum her istekte veritabanıyla eşitlenir: silinen hesabın oturumu düşer, rol değişikliği hemen geçerli olur, parola değişince o hesabın açık oturumları kapanır (`lib/session-token.ts`).
+- Stok giriş çıkışı atomik `increment` ve koşullu `decrement` ile tek transaction içinde yazılır. Aynı anda gelen iki hareket birbirini ezmez, stok eksiye düşmez.
 
----
-
-## 🧪 Doğrulama
+## Doğrulama
 
 ```bash
-npm run lint       # kod kalitesi
+npm run lint       # ESLint
 npm run typecheck  # TypeScript tip denetimi
-npm test           # birim testleri (doğrulama şemaları, stok hesapları, API rotaları)
+npm test           # Vitest birim testleri (33 test)
 npm run build      # production build
 ```
 
-İlk üçü her push ve pull request'te GitHub Actions ile otomatik çalışır (`.github/workflows/ci.yml`).
-
----
-
-## 📄 Lisans
-
-Bu proje kurum içi IT departmanı kullanımı ve envanter takibi için hazırlanmıştır.
+İlk üçü her push ve pull request'te [GitHub Actions][ci-workflow] ile çalışır (`.github/workflows/ci.yml`). Testler doğrulama şemalarını, ortak CRUD rotalarını, oturum eşitlemeyi ve stok hesaplarını kapsar. Sürüm notları [CHANGELOG.md](CHANGELOG.md) dosyasında.
 
 ## Lisans
 
-[MIT](LICENSE)
+[MIT](LICENSE) lisansıyla dağıtılır.
