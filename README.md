@@ -29,6 +29,33 @@
 
 ## Ekranlar
 
+<p align="center">
+  <img src=".github/assets/screenshot-dashboard.png" alt="Gösterge paneli: kategori sayaçları, düşük stok uyarıları, süresi dolan lisanslar ve son stok hareketleri" width="100%">
+  <br><sub><b>Gösterge paneli</b> <code>/dashboard</code></sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshot-hardware.png" alt="Donanım listesi: marka, model, seri numarası, konum ve stok; eşik altındaki ürünler uyarı işaretli"></td>
+    <td width="50%"><img src=".github/assets/screenshot-licenses.png" alt="Lisans listesi: maskeli lisans anahtarı, bitiş tarihi rozetleri ve stok"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Donanım</b> <code>/hardware</code></td>
+    <td align="center"><b>Lisanslar</b> <code>/licenses</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshot-logs.png" alt="İşlem günlüğü: tarih, kullanıcı, işlem, detay ve kategori sütunları, tarih ve kategori filtresi"></td>
+    <td width="50%"><img src=".github/assets/screenshot-reports.png" alt="Raporlar: donanım ve lisans stok durumu tabloları, CSV indirme ve yazdırma düğmeleri"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>İşlem günlüğü</b> <code>/logs</code></td>
+    <td align="center"><b>Raporlar</b> <code>/reports</code></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Giriş ve kayıt ekranları</b></summary>
+<br>
 <table>
   <tr>
     <td width="50%"><img src=".github/assets/screenshot-login.png" alt="Giriş ekranı: kullanıcı adı veya e-posta ve şifre alanları"></td>
@@ -40,8 +67,10 @@
   </tr>
 </table>
 
+</details>
+
 > [!NOTE]
-> Görüntüler [canlı sürümden][live] alındı. Panelin geri kalanı oturum istiyor ve canlı sürümde hesabı yalnız yönetici açıyor, bu yüzden burada yalnız giriş gerektirmeyen iki sayfa var.
+> Panel görüntüleri yerel geliştirme ortamında, kurgusal test verisiyle alındı; gerçek bir şirketin envanteri değil. Giriş ve kayıt ekranları [canlı sürümden][live].
 
 Uygulama şirket içi IT envanterindeki dağınıklığı toplamak için yazıldı. Demirbaşlar ve sarf malzemeleri anlık görünür, süresi yaklaşan lisanslar önceden fark edilir, her stok hareketi kimin ne zaman yaptığıyla birlikte kayda geçer.
 
