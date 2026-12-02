@@ -165,3 +165,7 @@ npm run build      # production build
 ## 📄 Lisans
 
 Bu proje kurum içi IT departmanı kullanımı ve envanter takibi için hazırlanmıştır.
+
+## Lisans
+
+[MIT](LICENSE)
