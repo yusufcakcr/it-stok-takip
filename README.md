@@ -32,11 +32,11 @@
 <table>
   <tr>
     <td width="50%"><img src=".github/assets/screenshot-login.png" alt="Giriş ekranı: kullanıcı adı veya e-posta ve şifre alanları"></td>
-    <td width="50%"><img src=".github/assets/screenshot-signup.png" alt="İlk kurulum ekranı: kullanıcı adı, e-posta, ad soyad ve şifre alanları"></td>
+    <td width="50%"><img src=".github/assets/screenshot-signup.png" alt="Kayıt ekranı: kullanıcı adı, e-posta, ad soyad ve şifre alanları"></td>
   </tr>
   <tr>
     <td align="center"><b>Giriş</b> <code>/login</code></td>
-    <td align="center"><b>İlk kurulum</b> <code>/signup</code></td>
+    <td align="center"><b>Kayıt</b> <code>/signup</code></td>
   </tr>
 </table>
 
@@ -49,9 +49,9 @@ Uygulama şirket içi IT envanterindeki dağınıklığı toplamak için yazıld
 
 | Alan | Neler var |
 |---|---|
-| 🖥️ **Donanım** | Marka, model, seri numarası ve konum (ör. Sunucu Odası, IT Deposu) kaydı. Her ürüne ayrı düşük stok eşiği. |
-| **Lisanslar** | Yazılım adı, adet ve bitiş tarihi. Lisans anahtarı listede maskeli görünür (`****` ve son 4 karakter). 30 gün içinde dolan veya süresi geçmiş lisanslar panoda uyarı olarak çıkar. |
-| **Sarf malzemesi** | Kablo, adaptör, pil gibi kalemler; serbest birim alanı (Adet, Kutu, Paket, Metre). Eşik altına inen kalem düşük stok sayılır. |
+| **Donanım** | Laptop, monitör, dock, IP telefon gibi demirbaşlar için marka, model, seri numarası ve konum (ör. Sunucu Odası, IT Deposu) kaydı. Her ürüne ayrı düşük stok eşiği. |
+| **Lisanslar** | Microsoft 365, Adobe Creative Cloud, AutoCAD, antivirüs gibi yazılımlar için ad, adet ve bitiş tarihi. Lisans anahtarı listede maskeli görünür (`****` ve son 4 karakter). 30 gün içinde dolan veya süresi geçmiş lisanslar panoda uyarı olarak çıkar. |
+| **Sarf malzemesi** | Patch kablo, HDMI kablo, pil, termal macun, USB bellek gibi kalemler; serbest birim alanı (Adet, Kutu, Paket, Metre). Eşik altına inen kalem düşük stok sayılır. |
 | **Stok hareketleri** | Ürün bazında tek tıkla giriş veya çıkış. Miktar, açıklama, kullanıcı ve zaman damgası tutulur; eksi stoğa düşmek mümkün değildir. |
 | **Gösterge paneli** | Kategori bazlı ürün ve adet sayaçları, düşük stok listesi, dolmak üzere olan lisanslar ve son 10 stok hareketi. |
 | **Raporlar** | Genel stok durumu, tarih aralıklı stok hareketleri ve düşük stok raporu. Excel'de Türkçe karakterler bozulmasın diye UTF-8 BOM'lu `.csv` indirme ve yazdırma görünümü. |
@@ -61,7 +61,7 @@ Uygulama şirket içi IT envanterindeki dağınıklığı toplamak için yazıld
 <details>
 <summary><b>Kullanıcı yönetimi kuralları</b></summary>
 
-- `/signup` yalnız sistemde hiç kullanıcı yokken açıktır ve orada açılan ilk hesap `ADMIN` olur. Sonrasında yeni kullanıcıyı yalnız yönetici ekler.
+- Kayıt uç noktası (`POST /api/signup`) yalnız sistemde hiç kullanıcı yokken herkese açıktır ve ilk hesap `ADMIN` olur. Sonrasında `/signup` formu görünmeye devam eder ama yeni hesabı yalnız yönetici açabilir; başkasının isteği 403 ile döner.
 - Sistem en fazla 5 kullanıcıya izin verir; sınırı `MAX_USERS` ile değiştirebilirsiniz.
 - Yönetici kendi hesabını silemez. Son yönetici silinemez, rolü de düşürülemez.
 
